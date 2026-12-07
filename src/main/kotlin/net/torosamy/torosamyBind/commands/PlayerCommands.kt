@@ -13,12 +13,10 @@ import org.incendo.cloud.annotations.CommandDescription
 import org.incendo.cloud.annotations.Permission
 
 class PlayerCommands {
-    @Command("bind", requiredSender = Player::class)
+    @Command("bind")
     @Permission("torosamybind.use")
     @CommandDescription("绑定或解除绑定手上物品")
-    fun bindOrUnbind(sender: CommandSender) {
-        val player = sender as Player
-
+    fun bindOrUnbind(player: Player) {
         val itemInMainHand = player.inventory.itemInMainHand
         
         if (itemInMainHand.type == Material.AIR) return
@@ -42,12 +40,10 @@ class PlayerCommands {
         player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.unbindSuccess))
     }
 
-    @Command("tb owner", requiredSender = Player::class)
+    @Command("bind owner")
     @Permission("torosamybind.look")
     @CommandDescription("查看物品主人")
-    fun lookOwner(sender: CommandSender) {
-        val player = sender as Player
-
+    fun lookOwner(player: Player) {
         val itemInMainHand = player.inventory.itemInMainHand
         
         if (itemInMainHand.type == Material.AIR) return

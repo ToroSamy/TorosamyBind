@@ -8,7 +8,7 @@ import org.incendo.cloud.annotations.CommandDescription
 import org.incendo.cloud.annotations.Permission
 
 class AdminCommands {
-    @Command("tb reload")
+    @Command("bind reload")
     @Permission("torosamybind.reload")
     @CommandDescription("重载TorosamyBind配置文件")
     fun reloadConfig(sender: CommandSender) {
