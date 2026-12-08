@@ -34,9 +34,6 @@ prevent-take: "&b[服务器娘]&c错误 该物品已被玩家 &e%player_name% &c
 show-owner: "&b[服务器娘]&a该物品主人: {owner}"
 ```
 
-## Contact Author
-- qq: 1364596766
-- website: https://www.torosamy.net
 
 ## License
 
