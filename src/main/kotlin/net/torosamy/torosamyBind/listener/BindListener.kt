@@ -14,7 +14,6 @@ import org.bukkit.event.entity.EntityPickupItemEvent
 import org.bukkit.event.inventory.InventoryClickEvent
 import org.bukkit.event.player.PlayerDropItemEvent
 import org.bukkit.event.player.PlayerInteractAtEntityEvent
-import org.bukkit.event.player.PlayerInteractEntityEvent
 
 
 class BindListener : Listener {
@@ -82,21 +81,7 @@ class BindListener : Listener {
             return
         }
 
-        player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.notOwner))
-        event.isCancelled = true
-    }
-
-
-    @EventHandler
-    fun onPlayerInteractEntity(event: PlayerInteractEntityEvent) {
-        val player = event.player
-
-        if (!preventInteractArmorStand(event.rightClicked, player)) {
-            return
-        }
-
-        player.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.notOwner))
-
+        player.sendMessage(MessageUtil.component(player,ConfigUtil.langConfig.notOwner))
         event.isCancelled = true
     }
 
@@ -108,7 +93,7 @@ class BindListener : Listener {
             return
         }
 
-        player.sendMessage(MessageUtil.format(event.player, ConfigUtil.langConfig.notOwner))
+        player.sendMessage(MessageUtil.component(event.player, ConfigUtil.langConfig.notOwner))
 
         event.isCancelled = true
     }

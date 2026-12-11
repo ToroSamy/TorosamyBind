@@ -24,20 +24,20 @@ class PlayerCommands {
         if (!TorosamyBindAPI.hasOwner(itemInMainHand)) {
             TorosamyBindAPI.bind(itemInMainHand, player)
 
-            player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.bindSuccess))
+            player.sendMessage(MessageUtil.component(player,ConfigUtil.langConfig.bindSuccess))
             return
         }
 
         val ownerName = TorosamyBindAPI.getOwner(itemInMainHand)
         
         if(player.name != ownerName) {
-            player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.notOwner))
+            player.sendMessage(MessageUtil.component(player,ConfigUtil.langConfig.notOwner))
             return
         }
         
         TorosamyBindAPI.unbind(itemInMainHand)
         
-        player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.unbindSuccess))
+        player.sendMessage(MessageUtil.component(player,ConfigUtil.langConfig.unbindSuccess))
     }
 
     @Command("bind owner")
@@ -49,14 +49,14 @@ class PlayerCommands {
         if (itemInMainHand.type == Material.AIR) return
 
         if (!TorosamyBindAPI.hasOwner(itemInMainHand)) {
-            player.sendMessage(MessageUtil.format(player,ConfigUtil.langConfig.noOwner))
+            player.sendMessage(MessageUtil.component(player,ConfigUtil.langConfig.noOwner))
             return
         }
 
         val ownerName = TorosamyBindAPI.getOwner(itemInMainHand)
 
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.showOwner.replace("{owner}", ownerName)))
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.showOwner.replace("{owner}", ownerName)))
     }
 
 }

@@ -4,11 +4,9 @@ import net.torosamy.torosamyBind.TorosamyBind
 import net.torosamy.torosamyBind.listener.BindListener
 
 
-class ListenerUtil {
-    companion object{
-        fun registerListener() {
-            TorosamyBind.plugin.server.pluginManager.registerEvents(BindListener(),TorosamyBind.plugin)
-        }
-
+object ListenerUtil {
+    fun registerListener() {
+        TorosamyBind.getInstance().server.pluginManager.registerEvents(BindListener(),TorosamyBind.getInstance())
     }
+
 }
