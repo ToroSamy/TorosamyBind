@@ -56,7 +56,7 @@ class PlayerCommands {
         val ownerName = TorosamyBindAPI.getOwner(itemInMainHand)
 
 
-        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.showOwner.replace("{owner}", ownerName)))
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.showOwner.replace("%player_name%", ownerName)))
     }
 
 }
